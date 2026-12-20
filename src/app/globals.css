@@ -17,8 +17,8 @@
   --color-champagne-soft: #f0dba6;
   --color-aurora-teal: #2e7e8a;
 
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
 }
 
 html,
