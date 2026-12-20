@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Original Nordic Twilight & Champagne Palette */
+  --color-twilight-950: #0e1525;
+  --color-twilight-900: #151f34;
+  --color-twilight-800: #1f2d49;
+  --color-twilight-700: #2b3e62;
+  --color-snow-cream: #fbf7f0;
+  --color-alabaster: #f2ece2;
+  --color-ink-navy: #172033;
+  --color-slate-muted: #5b667d;
+  --color-mist: #b8c4d9;
+  --color-cranberry: #c24152;
+  --color-cranberry-deep: #a93243;
+  --color-champagne: #dfbe76;
+  --color-champagne-soft: #f0dba6;
+  --color-aurora-teal: #2e7e8a;
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #10182b;
+  color: #faf5ec;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 6 Customizable soft-to-eyes sky themes */
+.bg-twilight-stage,
+.sky-twilight-stars {
+  background:
+    radial-gradient(62% 52% at 52% 38%, rgba(56, 80, 122, 0.56) 0%, rgba(22, 34, 60, 0.25) 58%, transparent 100%),
+    radial-gradient(36% 32% at 72% 18%, rgba(223, 190, 118, 0.1) 0%, transparent 100%),
+    linear-gradient(180deg, #0b1122 0%, #142038 56%, #1f2e4d 100%);
+}
+
+.sky-aurora-sky {
+  background:
+    radial-gradient(58% 40% at 32% 24%, rgba(62, 184, 166, 0.28) 0%, transparent 72%),
+    radial-gradient(52% 36% at 76% 28%, rgba(132, 114, 214, 0.26) 0%, transparent 74%),
+    radial-gradient(45% 32% at 54% 48%, rgba(56, 130, 148, 0.22) 0%, transparent 75%),
+    linear-gradient(180deg, #091524 0%, #102a3b 54%, #1b2f4d 100%);
+}
+
+.sky-moonlight-blue {
+  background:
+    radial-gradient(28% 28% at 76% 18%, rgba(235, 244, 255, 0.26) 0%, rgba(164, 198, 232, 0.1) 46%, transparent 75%),
+    radial-gradient(64% 52% at 50% 42%, rgba(74, 114, 158, 0.36) 0%, transparent 100%),
+    linear-gradient(180deg, #0e1d36 0%, #193254 55%, #27476e 100%);
+}
+
+.sky-rose-dusk {
+  background:
+    radial-gradient(60% 44% at 52% 72%, rgba(217, 136, 128, 0.26) 0%, transparent 76%),
+    radial-gradient(48% 36% at 70% 24%, rgba(166, 118, 174, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #1b142c 0%, #342140 54%, #57374b 100%);
+}
+
+.sky-cozy-hearth {
+  background:
+    radial-gradient(56% 48% at 50% 62%, rgba(214, 126, 76, 0.26) 0%, transparent 74%),
+    radial-gradient(44% 34% at 32% 28%, rgba(168, 72, 82, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, #180f14 0%, #311a20 56%, #4a2625 100%);
+}
+
+.sky-frost-morning {
+  background:
+    radial-gradient(58% 48% at 52% 26%, rgba(244, 248, 255, 0.32) 0%, transparent 72%),
+    radial-gradient(52% 40% at 50% 78%, rgba(186, 206, 232, 0.28) 0%, transparent 74%),
+    linear-gradient(180deg, #394b6e 0%, #586f94 56%, #7f95b5 100%);
+}
+
+/* Soft drifting aurora veil accent for aurora-sky */
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translateX(-3%) translateY(0) scaleY(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(3%) translateY(-10px) scaleY(1.08);
+    opacity: 0.92;
+  }
+}
+
+.animate-aurora-veil {
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+/* Twinkling distant CSS starfield overlay */
+@keyframes starPulse {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.95; }
+}
+
+.starfield-layer {
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 12%, #fff8e6, transparent),
+    radial-gradient(1.2px 1.2px at 18% 28%, #dce9ff, transparent),
+    radial-gradient(1.6px 1.6px at 26% 8%, #ffeab8, transparent),
+    radial-gradient(1.1px 1.1px at 34% 22%, #ffffff, transparent),
+    radial-gradient(1.4px 1.4px at 44% 14%, #e2ecff, transparent),
+    radial-gradient(1.3px 1.3px at 56% 9%, #fff3d4, transparent),
+    radial-gradient(1.6px 1.6px at 66% 18%, #ffffff, transparent),
+    radial-gradient(1.2px 1.2px at 78% 11%, #dce9ff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 24%, #ffeab8, transparent),
+    radial-gradient(1.2px 1.2px at 94% 9%, #ffffff, transparent),
+    radial-gradient(1.1px 1.1px at 12% 46%, #e2ecff, transparent),
+    radial-gradient(1.4px 1.4px at 28% 58%, #fff3d4, transparent),
+    radial-gradient(1.2px 1.2px at 74% 48%, #dce9ff, transparent),
+    radial-gradient(1.5px 1.5px at 86% 62%, #fff8e6, transparent),
+    radial-gradient(1.1px 1.1px at 6% 72%, #ffffff, transparent),
+    radial-gradient(1.3px 1.3px at 92% 76%, #ffeab8, transparent);
+  animation: starPulse 6.5s ease-in-out infinite;
+}
+
+.starfield-layer-alt {
+  background-image:
+    radial-gradient(1.3px 1.3px at 14% 18%, #ffffff, transparent),
+    radial-gradient(1.6px 1.6px at 32% 34%, #ffeab8, transparent),
+    radial-gradient(1.1px 1.1px at 48% 26%, #dce9ff, transparent),
+    radial-gradient(1.5px 1.5px at 62% 12%, #fff8e6, transparent),
+    radial-gradient(1.2px 1.2px at 72% 32%, #ffffff, transparent),
+    radial-gradient(1.4px 1.4px at 84% 16%, #e2ecff, transparent),
+    radial-gradient(1.2px 1.2px at 22% 66%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 80% 42%, #fff3d4, transparent),
+    radial-gradient(1.1px 1.1px at 40% 6%, #e2ecff, transparent),
+    radial-gradient(1.3px 1.3px at 96% 48%, #ffffff, transparent);
+  animation: starPulse 8.5s ease-in-out 2.2s infinite;
+}
+
+/* Subtle custom scrollbars inside dark frosted drawers */
+.sheet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 219, 166, 0.25) transparent;
+}
+.sheet-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sheet-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(240, 219, 166, 0.25);
+  border-radius: 9999px;
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-sheet-mobile {
+  animation: sheetSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-desktop {
+  animation: sheetSlideRight 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: gentleFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:focus-visible {
+  outline: 2px solid #dfbe76;
+  outline-offset: 2px;
+}
+
+.sheet-surface :focus-visible {
+  outline-color: #dfbe76;
+}
+
+.honeypot-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-mobile,
+  .animate-sheet-desktop,
+  .animate-modal-pop,
+  .animate-aurora-veil,
+  .starfield-layer,
+  .starfield-layer-alt {
+    animation: none !important;
+  }
+}
